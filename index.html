@@ -50,6 +50,8 @@ h1{font-size:clamp(34px,5.2vw,58px);font-weight:900}h2{font-size:clamp(30px,4.2v
 p{margin:0;max-width:62ch}img{display:block;max-width:100%;height:auto}
 .band{padding:clamp(48px,7vw,92px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
 .lead{font-size:17px;margin-top:14px}
+.lead{text-wrap:pretty}:is(#san-ga,#doan-tau,#tu-do,#vinh-danh) .lead{max-width:none}
+@media(min-width:1100px){:is(#san-ga,#doan-tau,#tu-do,#vinh-danh) .lead{white-space:nowrap;font-size:clamp(14px,1.28vw,17px)}}
 button,.btn{font:700 16px/1.2 "Be Vietnam Pro",sans-serif;min-height:48px;padding:12px 22px;border:2px solid var(--ink);border-radius:6px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .1s,box-shadow .1s}
 button:active,.btn:active{transform:translateY(4px);box-shadow:none}
 button.alt,.btn.alt{background:var(--cream);color:var(--ink)}
@@ -220,7 +222,7 @@ canvas{display:block;width:100%;height:auto}
 @media(max-width:560px){.filt #mix{margin-left:0}.look{flex-basis:74%}}
 </style>
 <section id="tu-do" class="band"><div class="in">
-  <h2>Mở tủ đồ thập niên 80–90</h2><p class="lead">Dress code của đêm tiệc là thời trang thập niên 80–90. Lướt xem gợi ý và bấm chọn bộ bạn thích.</p>
+  <h2>Mở tủ đồ thập niên 80–90</h2><p class="lead">Dress code của đêm tiệc là thời trang thập niên 80–90. Lướt xem gợi ý nhé.</p>
   <div class="filt" id="filt"><button data-f="" aria-pressed="true">Tất cả</button><button data-f="nu" aria-pressed="false">Cho nữ</button><button data-f="nam" aria-pressed="false">Cho nam</button><button id="mix">Chọn giúp mình</button></div>
   <div class="bar"></div><div class="rack" id="rack" tabindex="0" aria-label="Các bộ trang phục gợi ý"></div>
   <div class="arr"><button class="alt" id="rp">Bộ trước</button><button class="alt" id="rn">Bộ tiếp theo</button><p id="wmsg" role="status"></p></div>
