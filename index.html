@@ -437,6 +437,7 @@ dialog{border:3px solid var(--ink);border-radius:12px;background:var(--cream);co
 dialog::backdrop{background:#38281dcc}
 dialog img{max-height:52dvh;margin:12px auto;-webkit-touch-callout:default}
 #loiLuu{margin:auto;font-size:16px;line-height:1.45}
+.nut [hidden]{display:none}
 .nut{display:flex;justify-content:center;gap:12px;margin-top:14px}
 footer{background:var(--ink);color:#fff;overflow:hidden}
 .run2{position:relative;height:96px;border-bottom:3px solid #fff}
@@ -981,16 +982,16 @@ const dem=()=>{const s=Math.max(0,Math.floor((den-Date.now())/1000));[s/86400,s/
 
 /* ---------- lưu vé ---------- */
 let dl=null;window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
-/* lưu ảnh: máy tính và Android tải thẳng; iPhone mở bảng chia sẻ để chọn Lưu hình ảnh; trong Zalo, Facebook thì chỉ cách làm */
-const UA=navigator.userAgent,IOS=/iP(hone|ad|od)/.test(UA)||(/Mac/.test(UA)&&navigator.maxTouchPoints>1),TRONG_APP=/Zalo|FBA[NV]|FB_IAB|Instagram|Line\/|; wv\)/i.test(UA);let anh=null;
-const luuAnh=async()=>{const noi=t=>$('loiLuu').textContent=t,giu='Nhấn giữ vào ảnh vé rồi chọn Lưu hình ảnh nhé.';
+/* lưu ảnh: máy tính và Android tải thẳng; iPhone thì nhấn giữ vào ảnh, vì bảng chia sẻ của iOS có bản thiếu mục Lưu hình ảnh; trong Zalo, Facebook thì chỉ cách làm */
+const UA=navigator.userAgent,IOS=/iP(hone|ad|od)/.test(UA)||(/Mac/.test(UA)&&navigator.maxTouchPoints>1),TRONG_APP=/Zalo|FBA[NV]|FB_IAB|Instagram|Line\/|; wv\)/i.test(UA);GIU='Nhấn giữ vào ảnh vé rồi chọn Lưu vào Ảnh. Nếu không thấy mục này, bạn chụp màn hình nhé.';let anh=null;
+const luuAnh=async()=>{const noi=t=>$('loiLuu').textContent=t,giu=GIU;
   if(window.claude?.use){try{if(!dl)throw 0;await dl.save({filename:anh.name,data:anh});noi('Ảnh vé đã sẵn sàng trong máy bạn.')}catch(e){noi(giu)}return}
-  if(IOS&&navigator.canShare?.({files:[anh]})){noi('Chọn Lưu hình ảnh trong bảng vừa hiện, vé sẽ nằm trong mục Ảnh.');try{await navigator.share({files:[anh]})}catch(e){noi(giu)}return}
-  if(TRONG_APP||IOS){noi(TRONG_APP?'Nhấn giữ vào ảnh vé để lưu. Nếu không được, bạn chụp màn hình, hoặc mở trang này bằng Chrome hay Safari rồi lưu lại nhé.':giu);return}
+  if(IOS&&navigator.canShare?.({files:[anh]})){noi('Chọn Lưu hình ảnh trong bảng vừa hiện. Nếu không thấy mục này, bạn đóng bảng rồi nhấn giữ vào ảnh vé nhé.');try{await navigator.share({files:[anh]})}catch(e){noi(giu)}return}
+  if(TRONG_APP||IOS){noi(!IOS?'Nhấn giữ vào ảnh vé để lưu. Nếu không được, bạn chụp màn hình, hoặc mở trang này bằng Chrome hay Safari rồi lưu lại nhé.':giu);return}
   const a=document.createElement('a');a.href=URL.createObjectURL(anh);a.download=anh.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);noi('Ảnh vé nằm trong mục Tải xuống của máy. Nếu chưa thấy, bạn nhấn giữ vào ảnh để lưu nhé.')};
 const savePic=(cv,ten,title)=>{const u=cv.toDataURL('image/png');anh=new File([Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0))],ten,{type:'image/png'});
-  $('dt').textContent=title;$('dimg').alt=title;$('dimg').src=u;$('dlg').showModal();luuAnh()};
-$('dl2').onclick=luuAnh;
+  $('dt').textContent=title;$('dimg').alt=title;$('dimg').src=u;$('dlg').showModal();if(IOS)$('loiLuu').textContent=GIU;else luuAnh()};
+$('dl2').onclick=luuAnh;if(IOS){$('dl2').textContent='Chia sẻ ảnh';$('dl2').hidden=!navigator.canShare}
 new IntersectionObserver(([e])=>$('nhac').classList.toggle('gon',!e.isIntersecting)).observe($('hero'));
 $('save').onclick=()=>{if(!ve){$('hero').scrollIntoView({behavior:calm?'auto':'smooth'});bao('Bạn nhận vé ở đây trước, rồi lưu ảnh vé nhé.','ten');return}savePic($('t2'),'Ve_tau_FPTS_2027-'+ve.so+'.png','Vé của bạn')};
 $('dx').onclick=()=>$('dlg').close();
